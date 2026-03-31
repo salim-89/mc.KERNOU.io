@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohamed Chafik KERNOU — Architecte SI</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f1ea;
+    --beige: #eae4dc;
+    --beige-dark: #d8d0c4;
+    --black: #000000;
+    --black-hover: #222222;
+    --text: #1a1a1a;
+    --text-muted: #6b6560;
+    --shadow: 0 4px 32px rgba(0,0,0,0.08);
+    --shadow-hover: 0 12px 48px rgba(0,0,0,0.14);
+    --radius: 12px;
+    --radius-sm: 6px;
+    --transition: all 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body { background: var(--cream); color: var(--text); font-family: 'Outfit', sans-serif; font-weight: 400; line-height: 1.7; overflow-x: hidden; }
+
+  /* PRELOADER */
+  #preloader { position: fixed; inset: 0; background: var(--cream); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 9999; transition: opacity 0.8s ease, visibility 0.8s ease; }
+  #preloader.hidden { opacity: 0; visibility: hidden; }
+  .preloader-line { width: 60px; height: 1px; background: var(--black); margin-bottom: 36px; transform: scaleX(0); transform-origin: left; animation: lineGrow 0.9s ease forwards 0.2s; }
+  @keyframes lineGrow { to { transform: scaleX(1); } }
+  .preloader-name { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 700; letter-spacing: 0.04em; opacity: 0; animation: fadeUp 0.7s ease forwards 0.7s; }
+  .preloader-role { font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); margin-top: 10px; opacity: 0; animation: fadeUp 0.7s ease forwards 1s; }
+  .preloader-bar { width: 180px; height: 2px; background: var(--beige-dark); margin-top: 40px; border-radius: 2px; overflow: hidden; opacity: 0; animation: fadeUp 0.5s ease forwards 1.2s; }
+  .preloader-bar-fill { height: 100%; background: var(--black); width: 0; animation: barFill 1.2s ease forwards 1.4s; }
+  @keyframes barFill { to { width: 100%; } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* NAVBAR */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 0 5%; height: 70px; display: flex; align-items: center; justify-content: space-between; background: rgba(245,241,234,0.7); backdrop-filter: blur(0px); border-bottom: 1px solid transparent; transition: var(--transition); }
+  nav.scrolled { background: rgba(245,241,234,0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(0,0,0,0.07); box-shadow: 0 2px 20px rgba(0,0,0,0.05); }
+  .nav-logo { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.2rem; letter-spacing: 0.03em; color: var(--text); text-decoration: none; }
+  .nav-logo span { font-style: italic; color: var(--text-muted); }
+  .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text); font-size: 0.88rem; font-weight: 500; letter-spacing: 0.04em; position: relative; transition: color 0.2s; }
+  .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--black); transition: width 0.3s ease; }
+  .nav-links a:hover::after { width: 100%; }
+  .btn-nav { background: var(--black) !important; color: #fff !important; padding: 9px 22px; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em; text-decoration: none; transition: background 0.25s; white-space: nowrap; }
+  .btn-nav:hover { background: var(--black-hover) !important; }
+  .btn-nav::after { display: none !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+  .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--black); transition: var(--transition); }
+  .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+  .mobile-menu { display: none; position: fixed; top: 70px; left: 0; right: 0; background: rgba(245,241,234,0.97); backdrop-filter: blur(16px); padding: 30px 5% 40px; flex-direction: column; gap: 24px; border-bottom: 1px solid rgba(0,0,0,0.07); z-index: 999; transform: translateY(-20px); opacity: 0; transition: var(--transition); }
+  .mobile-menu.open { display: flex; transform: translateY(0); opacity: 1; }
+  .mobile-menu a { text-decoration: none; color: var(--text); font-size: 1.1rem; font-weight: 500; letter-spacing: 0.04em; padding: 6px 0; border-bottom: 1px solid var(--beige-dark); }
+
+  /* SECTIONS */
+  section { padding: 110px 5%; }
+  .section-label { font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-muted); font-weight: 500; margin-bottom: 14px; display: flex; align-items: center; gap: 14px; }
+  .section-label::before { content: ''; display: block; width: 32px; height: 1px; background: var(--text-muted); }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 4.5vw, 3.5rem); font-weight: 700; line-height: 1.15; margin-bottom: 60px; }
+  .section-title em { font-style: italic; }
+
+  /* HERO */
+  #hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 60px; padding: 110px 5% 80px; }
+  .hero-content { position: relative; }
+  .hero-greeting { font-size: 0.8rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 20px; display: flex; align-items: center; gap: 14px; }
+  .hero-greeting::before { content: ''; display: block; width: 40px; height: 1px; background: var(--text-muted); }
+  .hero-name { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 6vw, 5.5rem); font-weight: 900; line-height: 1.05; margin-bottom: 16px; letter-spacing: -0.01em; }
+  .hero-name .first { display: block; }
+  .hero-name .last { font-style: italic; color: var(--text-muted); }
+  .hero-role { font-size: clamp(1rem, 2vw, 1.2rem); color: var(--text-muted); font-weight: 400; margin-bottom: 24px; letter-spacing: 0.01em; }
+  .hero-mission { font-size: 1rem; color: var(--text-muted); max-width: 480px; line-height: 1.75; margin-bottom: 44px; padding-left: 18px; border-left: 2px solid var(--beige-dark); }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary { background: var(--black); color: #fff; padding: 14px 32px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 500; letter-spacing: 0.06em; text-decoration: none; transition: background 0.25s, transform 0.2s; border: 1.5px solid var(--black); cursor: pointer; display: inline-block; }
+  .btn-primary:hover { background: var(--black-hover); transform: translateY(-2px); }
+  .btn-outline { background: transparent; color: var(--black); padding: 13px 32px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 500; letter-spacing: 0.06em; text-decoration: none; border: 1.5px solid var(--black); transition: background 0.25s, color 0.25s, transform 0.2s; cursor: pointer; display: inline-block; }
+  .btn-outline:hover { background: var(--black); color: #fff; transform: translateY(-2px); }
+  .hero-visual { display: flex; align-items: center; justify-content: center; position: relative; height: 540px; }
+  .hero-shape-outer { width: 420px; height: 420px; border-radius: 42% 58% 64% 36% / 52% 38% 62% 48%; background: var(--beige); animation: morphBlob 8s ease-in-out infinite; position: absolute; }
+  @keyframes morphBlob { 0%,100% { border-radius: 42% 58% 64% 36% / 52% 38% 62% 48%; } 33% { border-radius: 65% 35% 45% 55% / 40% 60% 40% 60%; } 66% { border-radius: 35% 65% 60% 40% / 60% 40% 55% 45%; } }
+  .hero-shape-inner { width: 320px; height: 320px; border-radius: 50%; background: var(--beige-dark); opacity: 0.5; animation: morphBlob 10s ease-in-out infinite reverse; position: absolute; }
+  .hero-initials { position: relative; z-index: 2; font-family: 'Playfair Display', serif; font-size: 9rem; font-weight: 900; color: rgba(26,26,26,0.08); letter-spacing: -0.05em; line-height: 1; user-select: none; }
+  .hero-scroll-hint { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); animation: bounce 2.5s ease-in-out infinite; }
+  .hero-scroll-hint::after { content: ''; width: 1px; height: 40px; background: linear-gradient(to bottom, var(--text-muted), transparent); }
+  @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+
+  /* ABOUT */
+  #about { background: var(--beige); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: center; }
+  .about-img-wrap { position: relative; }
+  .about-img-frame { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 4/5; box-shadow: 0 20px 60px rgba(0,0,0,0.12); }
+  .about-img-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
+  .about-img-frame:hover img { transform: scale(1.03); }
+  .about-img-deco { position: absolute; top: -16px; left: -16px; width: 100px; height: 100px; border: 1.5px solid var(--beige-dark); border-radius: 12px; z-index: 0; }
+  .about-intro { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-style: italic; color: var(--text-muted); margin-bottom: 28px; line-height: 1.5; }
+  .about-text p { font-size: 0.97rem; color: var(--text-muted); margin-bottom: 18px; line-height: 1.8; }
+  .about-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--beige-dark); }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; line-height: 1; }
+  .stat-label { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-top: 6px; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .skill-category { background: var(--beige); padding: 36px; border-radius: var(--radius); border: 1px solid var(--beige-dark); transition: var(--transition); }
+  .skill-category:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
+  .skill-cat-label { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+  .skill-cat-label::after { content: ''; flex: 1; height: 1px; background: var(--beige-dark); }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .skill-tag { background: var(--cream); border: 1px solid var(--beige-dark); padding: 7px 18px; border-radius: 100px; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.02em; transition: var(--transition); cursor: default; }
+  .skill-tag:hover { background: var(--black); color: #fff; border-color: var(--black); }
+  .skills-advanced { margin-top: 32px; background: var(--black); color: #fff; padding: 40px; border-radius: var(--radius); display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .adv-skill { display: flex; align-items: center; gap: 14px; font-size: 0.9rem; letter-spacing: 0.03em; }
+  .adv-skill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.4); flex-shrink: 0; }
+
+  /* PROJECTS */
+  #projects { background: var(--beige); }
+  .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  .project-card { background: var(--cream); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--beige-dark); transition: var(--transition); position: relative; display: grid; grid-template-columns: 1fr 1fr; text-decoration: none; color: inherit; cursor: pointer; }
+  .project-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-6px); }
+  .project-visual { background: var(--beige-dark); min-height: 240px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; flex-direction: column; gap: 12px; }
+  .project-visual img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; transition: transform 0.6s ease; }
+  .project-card:hover .project-visual img { transform: scale(1.06); }
+  .project-overlay { position: absolute; inset: 0; background: var(--black); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.35s ease; z-index: 2; }
+  .project-card:hover .project-overlay { opacity: 0.88; }
+  .project-overlay-text { color: #fff; font-size: 0.82rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; }
+  .project-info { padding: 32px; }
+  .project-badge { display: inline-block; background: var(--beige); border: 1px solid var(--beige-dark); padding: 4px 12px; border-radius: 100px; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px; }
+  .project-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; line-height: 1.3; margin-bottom: 12px; }
+  .project-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 24px; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .project-tag { background: var(--beige); border: 1px solid var(--beige-dark); padding: 4px 12px; border-radius: 100px; font-size: 0.78rem; color: var(--text-muted); }
+
+  /* EXPERIENCE */
+  .exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+  .exp-column-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 600; margin-bottom: 36px; display: flex; align-items: center; gap: 14px; }
+  .exp-column-title::after { content: ''; flex: 1; height: 1px; background: var(--beige-dark); }
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 0; width: 1px; background: linear-gradient(to bottom, var(--black), transparent); }
+  .timeline-item { position: relative; margin-bottom: 40px; text-decoration: none; color: inherit; display: block; transition: var(--transition); }
+  .timeline-item:hover { transform: translateX(4px); }
+  .timeline-item:hover .timeline-title { color: var(--text-muted); }
+  .timeline-item::before { content: ''; position: absolute; left: -32px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--black); border: 2px solid var(--cream); box-shadow: 0 0 0 2px var(--black); transition: background 0.25s; }
+  .timeline-item:hover::before { background: var(--text-muted); box-shadow: 0 0 0 2px var(--text-muted); }
+  .timeline-period { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+  .timeline-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 600; margin-bottom: 6px; line-height: 1.3; transition: color 0.25s; }
+  .timeline-sub { font-size: 0.87rem; color: var(--text-muted); }
+
+  /* SERVICES */
+  #services { background: var(--beige); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .service-card { background: var(--cream); padding: 44px 36px; border-radius: var(--radius); border: 1px solid var(--beige-dark); transition: var(--transition); position: relative; overflow: hidden; }
+  .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--black); transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease; }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover { box-shadow: var(--shadow); transform: translateY(-6px); }
+  .service-icon { font-size: 2.2rem; margin-bottom: 24px; display: block; opacity: 0.7; }
+  .service-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 14px; }
+  .service-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.75; }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; align-items: start; }
+  .contact-tagline { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 40px; line-height: 1.75; max-width: 340px; }
+  .contact-item { display: flex; align-items: center; gap: 18px; margin-bottom: 16px; padding: 14px 18px; border-radius: var(--radius-sm); background: var(--beige); border: 1px solid var(--beige-dark); transition: var(--transition); }
+  .contact-item:hover { background: var(--beige-dark); transform: translateX(4px); }
+  .contact-item:last-of-type { margin-bottom: 0; }
+  .contact-item-label { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 2px; }
+  .contact-icon-link { text-decoration: none; width: 40px; height: 40px; background: var(--cream); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; transition: background 0.2s; border: 1px solid var(--beige-dark); }
+  .contact-item:hover .contact-icon-link { background: var(--black); color: #fff; border-color: var(--black); }
+  .contact-link { text-decoration: none; color: var(--text); font-size: 0.93rem; font-weight: 500; transition: color 0.2s; display: block; }
+  .contact-item:hover .contact-link { color: var(--black); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; font-weight: 500; }
+  .form-group input, .form-group textarea { width: 100%; background: var(--beige); border: 1px solid var(--beige-dark); border-radius: var(--radius-sm); padding: 14px 18px; font-family: 'Outfit', sans-serif; font-size: 0.93rem; color: var(--text); outline: none; transition: border-color 0.25s, box-shadow 0.25s; resize: none; }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--black); box-shadow: 0 0 0 3px rgba(0,0,0,0.06); }
+  .form-group textarea { height: 140px; }
+  .form-submit { width: 100%; background: var(--black); color: #fff; padding: 16px; border-radius: var(--radius-sm); border: none; font-family: 'Outfit', sans-serif; font-size: 0.92rem; font-weight: 500; letter-spacing: 0.08em; cursor: pointer; transition: background 0.25s, transform 0.2s; }
+  .form-submit:hover { background: var(--black-hover); transform: translateY(-2px); }
+  .form-success { display: none; text-align: center; padding: 20px; background: var(--beige); border-radius: var(--radius); border: 1px solid var(--beige-dark); color: var(--text-muted); font-size: 0.9rem; }
+  .social-links { display: flex; flex-direction: column; gap: 0; margin-top: 16px; }
+  .social-link { display: flex; align-items: center; gap: 18px; margin-bottom: 16px; padding: 14px 18px; border-radius: var(--radius-sm); background: var(--beige); border: 1px solid var(--beige-dark); transition: var(--transition); text-decoration: none; color: var(--text); }
+  .social-link:hover { background: var(--beige-dark); transform: translateX(4px); color: var(--black); }
+  .social-link-icon { width: 40px; height: 40px; background: var(--cream); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; border: 1px solid var(--beige-dark); transition: background 0.2s, border-color 0.2s; font-weight: 700; letter-spacing: 0.02em; }
+  .social-link:hover .social-link-icon { background: var(--black); color: #fff; border-color: var(--black); }
+  .social-link-label { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 2px; display: block; }
+  .social-link-value { font-size: 0.93rem; font-weight: 500; color: var(--text); display: block; }
+
+  /* FOOTER */
+  footer { background: var(--black); color: rgba(255,255,255,0.5); padding: 44px 5%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: rgba(255,255,255,0.9); font-weight: 700; }
+  .footer-copy { font-size: 0.83rem; }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { text-decoration: none; color: rgba(255,255,255,0.4); font-size: 0.82rem; transition: color 0.2s; }
+  .footer-links a:hover { color: rgba(255,255,255,0.85); }
+
+  /* ANIMATIONS */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 960px) {
+    #hero { grid-template-columns: 1fr; padding-top: 140px; text-align: center; }
+    .hero-greeting { justify-content: center; }
+    .hero-mission { margin-left: auto; margin-right: auto; }
+    .hero-btns { justify-content: center; }
+    .hero-visual { height: 300px; order: -1; }
+    .hero-shape-outer { width: 280px; height: 280px; }
+    .hero-shape-inner { width: 200px; height: 200px; }
+    .hero-scroll-hint { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 50px; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .skills-advanced { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card { grid-template-columns: 1fr; }
+    .exp-grid { grid-template-columns: 1fr; gap: 40px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 50px; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; }
+    .footer-links { justify-content: center; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+  }
+  @media (max-width: 480px) {
+    section { padding: 80px 5%; }
+    .about-stats { grid-template-columns: 1fr; gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="preloader-line"></div>
+  <div class="preloader-name">Mohamed Chafik KERNOU</div>
+  <div class="preloader-role">Architecte en Systèmes d'Information</div>
+  <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">MCK<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#skills">Compétences</a></li>
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#experience">Parcours</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li>
+      <a href="https://export-download.canva.com/l-5nw/DAHFPyl-5nw/24/0-4650464970790947858.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH5AO7UJ26%2F20260327%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260327T174155Z&X-Amz-Expires=88286&X-Amz-Signature=19933592b89442142d98fe9a11d69f8ba6a3733afb9c65f10e0f0fce672d2380&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%2A%3DUTF-8%27%27Mohamed%2520Chafik%2520kernou.pdf&response-expires=Sat%2C%2028%20Mar%202026%2018%3A13%3A21%20GMT"
+         class="btn-nav" download target="_blank">Télécharger CV</a>
+    </li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about"      onclick="closeMobileMenu()">À propos</a>
+  <a href="#skills"     onclick="closeMobileMenu()">Compétences</a>
+  <a href="#projects"   onclick="closeMobileMenu()">Projets</a>
+  <a href="#experience" onclick="closeMobileMenu()">Parcours</a>
+  <a href="#contact"    onclick="closeMobileMenu()">Contact</a>
+  <a href="https://export-download.canva.com/l-5nw/DAHFPyl-5nw/24/0-4650464970790947858.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH5AO7UJ26%2F20260327%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260327T174155Z&X-Amz-Expires=88286&X-Amz-Signature=19933592b89442142d98fe9a11d69f8ba6a3733afb9c65f10e0f0fce672d2380&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%2A%3DUTF-8%27%27Mohamed%2520Chafik%2520kernou.pdf&response-expires=Sat%2C%2028%20Mar%202026%2018%3A13%3A21%20GMT"
+     class="btn-nav" download target="_blank" style="display:inline-block;width:fit-content;">Télécharger CV</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-greeting">Bonjour, je suis</div>
+    <h1 class="hero-name">
+      <span class="first">Mohamed Chafik</span>
+      <span class="last">KERNOU</span>
+    </h1>
+    <p class="hero-role">Architecte en Systèmes d'Information · Développeur Web</p>
+    <p class="hero-mission">
+      Transformer la complexité des données en architectures intelligentes — pour des systèmes qui décident mieux, se gèrent mieux, et durent.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">Voir mes projets</a>
+      <a href="#contact"  class="btn-outline">Me contacter</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-shape-outer"></div>
+    <div class="hero-shape-inner"></div>
+    <div class="hero-initials">MK</div>
+  </div>
+  <div class="hero-scroll-hint">Scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label reveal">À propos de moi</div>
+  <div class="about-grid">
+    <div class="about-img-wrap reveal">
+      <div class="about-img-deco"></div>
+      <div class="about-img-frame">
+        <img
+          src="https://mail.google.com/mail/u/0?ui=2&ik=55173a5e46&attid=0.1&permmsgid=msg-f:1860396803316404305&th=19d175092af25051&view=att&disp=safe&realattid=f_mn28azg40&zw"
+          alt="Mohamed Chafik KERNOU"
+          onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;flex-direction:column;gap:16px;background:var(--beige-dark)\'><span style=\'font-size:5rem;opacity:0.3\'>👤</span><span style=\'font-family:Playfair Display,serif;font-size:1.5rem;font-weight:700;opacity:0.3\'>MCK</span></div>'"
+        />
+      </div>
+    </div>
+
+    <div class="about-content reveal reveal-delay-2">
+      <div class="section-label">Qui suis-je ?</div>
+      <h2 class="section-title" style="margin-bottom:24px">
+        Architecte des<br><em>systèmes de demain</em>
+      </h2>
+      <p class="about-intro">"Structurer l'information, c'est donner une voix à la donnée."</p>
+      <div class="about-text">
+        <p>Diplômé d'un Master en Systèmes d'Information Avancés, je conçois et optimise des architectures informatiques capables de transformer des données brutes en leviers stratégiques pour la prise de décision.</p>
+        <p>Ma démarche allie rigueur analytique, modélisation UML, et développement web concret — du front-end soigné jusqu'aux bases de données robustes. J'intègre également les outils d'IA dans mes workflows pour gagner en efficacité et en pertinence.</p>
+        <p>Basé à Amizour, Bejaia (Algérie), je travaille sur des projets alliant ingénierie des systèmes, développement applicatif et intelligence artificielle.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-item">
+          <div class="stat-num">1+</div>
+          <div class="stat-label">Années d'expérience</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">10+</div>
+          <div class="stat-label">Projets réalisés</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">4+</div>
+          <div class="stat-label">Clients satisfaits</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label reveal">Mes compétences</div>
+  <h2 class="section-title reveal">Stack &amp; <em>Savoir-faire</em></h2>
+  <div class="skills-grid">
+    <div class="skill-category reveal">
+      <div class="skill-cat-label">Frontend</div>
+      <div class="skill-tags">
+        <span class="skill-tag">HTML5</span>
+        <span class="skill-tag">CSS3</span>
+        <span class="skill-tag">JavaScript</span>
+      </div>
+    </div>
+    <div class="skill-category reveal reveal-delay-1">
+      <div class="skill-cat-label">Backend &amp; Base de données</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Java</span>
+        <span class="skill-tag">C++</span>
+        <span class="skill-tag">MySQL</span>
+      </div>
+    </div>
+    <div class="skill-category reveal reveal-delay-2">
+      <div class="skill-cat-label">Outils</div>
+      <div class="skill-tags">
+        <span class="skill-tag">VS Code</span>
+        <span class="skill-tag">StarUML</span>
+        <span class="skill-tag">MySQL Workbench</span>
+        <span class="skill-tag">Outils IA</span>
+      </div>
+    </div>
+    <div class="skill-category reveal reveal-delay-3">
+      <div class="skill-cat-label">Méthodologies</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Analyse Système</span>
+        <span class="skill-tag">Merise</span>
+        <span class="skill-tag">UML</span>
+        <span class="skill-tag">Architecture SI</span>
+      </div>
+    </div>
+  </div>
+  <div class="skills-advanced reveal" style="margin-top:32px">
+    <div class="adv-skill">Modélisation UML</div>
+    <div class="adv-skill">Analyse des Systèmes</div>
+    <div class="adv-skill">Architecture SI</div>
+    <div class="adv-skill">Développement assisté par IA</div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label reveal">Mes projets</div>
+  <h2 class="section-title reveal">Réalisations <em>choisies</em></h2>
+  <div class="projects-grid">
+
+    <!-- Project 1: MediSoft -->
+    <a href="https://claude.ai/api/organizations/dc0d28d4-9c18-4635-bb6d-b9c3615947b3/conversations/6e0a821f-96ce-4d3b-bcda-db68dfefef9c/wiggle/download-file?path=%2Fmnt%2Fuser-data%2Foutputs%2Fmedisoft.html" target="_blank" class="project-card reveal">
+      <div class="project-visual">
+        <img src="https://drive.google.com/thumbnail?id=13_tr85DBoItobQ2WdJZLjf4XlsRq2s_J&sz=w800" alt="Application Cabinet Médical" onerror="this.style.display='none'">
+        <div class="project-overlay"><span class="project-overlay-text">Voir MVP</span></div>
+      </div>
+      <div class="project-info">
+        <span class="project-badge">Projet phare</span>
+        <h3 class="project-title">Application de Gestion pour Cabinet Médical</h3>
+        <p class="project-desc">Conception et développement d'une application desktop complète dédiée à la gestion d'un cabinet médical : rendez-vous, patients, dossiers médicaux et facturation. Interface intuitive, base de données relationnelle et architecture modulaire.</p>
+        <div class="project-tags">
+          <span class="project-tag">Java</span>
+          <span class="project-tag">MySQL</span>
+          <span class="project-tag">UML</span>
+          <span class="project-tag">StarUML</span>
+          <span class="project-tag">Architecture SI</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Project 2: CNN-LSTM -->
+    <a href="https://drive.google.com/file/d/1T930pQ9FgD0A9SQzAywC5QyEaxQRcLNF/view?usp=gmail" target="_blank" class="project-card reveal reveal-delay-2">
+      <div class="project-visual">
+        <img src="https://drive.google.com/thumbnail?id=1T930pQ9FgD0A9SQzAywC5QyEaxQRcLNF&sz=w800" alt="CNN-LSTM Reconnaissance de Démarche" onerror="this.style.display='none'">
+        <div class="project-overlay"><span class="project-overlay-text">Voir le projet</span></div>
+      </div>
+      <div class="project-info">
+        <span class="project-badge">Recherche</span>
+        <h3 class="project-title">Développement d'un système CNN-LSTM pour la reconnaissance des marches humaines</h3>
+        <p class="project-desc">Étude et optimisation de modèles hybrides CNN-LSTM pour la reconnaissance automatique de la démarche humaine — combinant vision par ordinateur et séquences temporelles.</p>
+        <div class="project-tags">
+          <span class="project-tag">Deep Learning</span>
+          <span class="project-tag">CNN</span>
+          <span class="project-tag">LSTM</span>
+          <span class="project-tag">Python</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label reveal">Mon parcours</div>
+  <h2 class="section-title reveal">Formation &amp; <em>Certifications</em></h2>
+  <div class="exp-grid">
+    <div class="reveal">
+      <h3 class="exp-column-title">Académique</h3>
+      <div class="timeline">
+        <a href="https://drive.google.com/file/d/1sPstvEnKxuxdYmwW5R9F1213jwbUFRIp/view?usp=gmail" target="_blank" class="timeline-item">
+          <div class="timeline-period">2023 — 2025</div>
+          <div class="timeline-title">Master en Systèmes d'Information Avancés</div>
+          <div class="timeline-sub">Université — Bejaia, Algérie</div>
+        </a>
+        <a href="https://drive.google.com/file/d/1rwNHpXsXjSV6_HscOX3nKnGCgB6dvhqT/view?usp=gmail" target="_blank" class="timeline-item">
+          <div class="timeline-period">2020 — 2023</div>
+          <div class="timeline-title">Licence en Systèmes d'Information</div>
+          <div class="timeline-sub">Université — Bejaia, Algérie</div>
+        </a>
+        <a href="https://drive.google.com/file/d/1--Q-WXR7WpvBrjs_RXj-kRGaEq2DeLRT/view?usp=gmail" target="_blank" class="timeline-item">
+          <div class="timeline-period">2020</div>
+          <div class="timeline-title">Baccalauréat Mathématiques</div>
+          <div class="timeline-sub">Moyenne 14.08</div>
+        </a>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <h3 class="exp-column-title">Certifications</h3>
+      <div class="timeline">
+        <a href="https://drive.google.com/file/d/1iJoq01_LhZRW0NkwT8ORiO_K-rFYuBH3/view?usp=gmail" target="_blank" class="timeline-item">
+          <div class="timeline-period">Formation professionnelle</div>
+          <div class="timeline-title">Maintenance Informatique</div>
+          <div class="timeline-sub">TUSNA — Centre de formation</div>
+        </a>
+        <a href="https://drive.google.com/file/d/1VpYHsLwQhBrYevK_ZtV5N2kNv6eZ1JjU/view?usp=gmail" target="_blank" class="timeline-item">
+          <div class="timeline-period">Certification linguistique</div>
+          <div class="timeline-title">Certificat Anglais — Niveau C2</div>
+          <div class="timeline-sub">Bridge School</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label reveal">Ce que je fais</div>
+  <h2 class="section-title reveal">Services <em>proposés</em></h2>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="service-icon">🌐</span>
+      <h3 class="service-title">Développement Web</h3>
+      <p class="service-desc">Conception d'interfaces modernes et de back-ends robustes — du prototype à la mise en production. Sites responsive, rapides et soignés.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <span class="service-icon">🏛️</span>
+      <h3 class="service-title">Architecture Système</h3>
+      <p class="service-desc">Analyse, modélisation UML et structuration de systèmes d'information complexes pour optimiser les flux de données et la prise de décision.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <span class="service-icon">🤖</span>
+      <h3 class="service-title">Solutions IA</h3>
+      <p class="service-desc">Intégration d'outils d'intelligence artificielle dans des workflows métier — automatisation, traitement de données et modèles prédictifs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label reveal">Travaillons ensemble</div>
+  <h2 class="section-title reveal">Me <em>contacter</em></h2>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <p class="contact-tagline">
+        Un projet à concrétiser ? Une architecture à concevoir ? Je suis disponible pour collaborer sur des projets ambitieux qui ont du sens.
+      </p>
+      <div class="contact-item">
+        <a href="mailto:chafikernou@gmail.com" class="contact-icon-link" title="Envoyer un email">✉️</a>
+        <div>
+          <div class="contact-item-label">Email</div>
+          <a href="mailto:chafikernou@gmail.com" class="contact-link">chafikernou@gmail.com</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <a href="tel:+213560664531" class="contact-icon-link" title="Appeler">📞</a>
+        <div>
+          <div class="contact-item-label">Téléphone</div>
+          <a href="tel:+213560664531" class="contact-link">0560 664 531</a>
+        </div>
+      </div>
+      <div class="social-links">
+        <a href="https://www.linkedin.com/in/mohamed-chafik-kernou-0115003b9" target="_blank" class="social-link" title="LinkedIn">
+          <span class="social-link-icon">in</span>
+          <span>
+            <span class="social-link-label">LinkedIn</span>
+            <span class="social-link-value">Mohamed Chafik KERNOU</span>
+          </span>
+        </a>
+        <a href="https://www.facebook.com/Chafik.krn" target="_blank" class="social-link" title="Facebook">
+          <span class="social-link-icon">f</span>
+          <span>
+            <span class="social-link-label">Facebook</span>
+            <span class="social-link-value">Chafik.krn</span>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-form reveal reveal-delay-2">
+      <div id="formSuccess" class="form-success">
+        ✦ Message envoyé avec succès — je vous répondrai dans les plus brefs délais.
+      </div>
+      <div id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Prénom</label>
+            <input type="text" placeholder="Mohamed" id="fname">
+          </div>
+          <div class="form-group">
+            <label>Nom</label>
+            <input type="text" placeholder="Kernou" id="lname">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="votre@email.com" id="femail">
+        </div>
+        <div class="form-group">
+          <label>Sujet</label>
+          <input type="text" placeholder="Collaboration sur un projet..." id="fsubject">
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Décrivez votre projet ou votre demande..." id="fmessage"></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm()">Envoyer le message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">MCK.</div>
+  <div class="footer-copy">© 2025 Mohamed Chafik KERNOU — Tous droits réservés</div>
+  <div class="footer-links">
+    <a href="#about">À propos</a>
+    <a href="#projects">Projets</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  /* Preloader */
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('preloader').classList.add('hidden');
+      document.querySelectorAll('#hero .hero-content > *').forEach((el, i) => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(24px)';
+        el.style.transition = `opacity 0.7s ease ${i * 0.1 + 0.2}s, transform 0.7s ease ${i * 0.1 + 0.2}s`;
+        requestAnimationFrame(() => { el.style.opacity = '1'; el.style.transform = 'translateY(0)'; });
+      });
+    }, 2900);
+  });
+
+  /* Navbar */
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  /* Hamburger */
+  const hamburger  = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMobileMenu() {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }
+
+  /* Reveal */
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+  /* Smooth scroll */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+  /* Form */
+  function submitForm() {
+    const fname   = document.getElementById('fname').value.trim();
+    const email   = document.getElementById('femail').value.trim();
+    const message = document.getElementById('fmessage').value.trim();
+    if (!fname || !email || !message) { alert('Veuillez remplir les champs obligatoires (prénom, email, message).'); return; }
+    document.getElementById('contactForm').style.display = 'none';
+    const success = document.getElementById('formSuccess');
+    success.style.display = 'block';
+    setTimeout(() => {
+      success.style.transition = 'opacity 0.5s';
+      success.style.opacity = '0';
+      setTimeout(() => {
+        success.style.display = 'none'; success.style.opacity = '1';
+        document.getElementById('contactForm').style.display = 'block';
+        ['fname','lname','femail','fsubject','fmessage'].forEach(id => { document.getElementById(id).value = ''; });
+      }, 500);
+    }, 4000);
+  }
+
+  /* Animated counters */
+  const statsObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el     = entry.target;
+      const target = parseFloat(el.textContent);
+      const suffix = el.textContent.replace(/[\d.]/g, '');
+      let current  = 0;
+      const inc    = target / 40;
+      const timer  = setInterval(() => {
+        current += inc;
+        if (current >= target) { el.textContent = target + suffix; clearInterval(timer); }
+        else { el.textContent = Math.floor(current) + suffix; }
+      }, 35);
+      statsObs.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.stat-num').forEach(el => statsObs.observe(el));
+</script>
+</body>
+</html>
